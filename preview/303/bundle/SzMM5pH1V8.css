@@ -1,0 +1,1619 @@
+@layer norn.components {
+		norn-link-button {
+			display: inline-flex;
+			max-inline-size: 100%;
+
+			& a[data-variant] {
+				--_state: 0%;
+				--_bg: transparent;
+				--_border: transparent;
+				box-sizing: border-box;
+				display: inline-flex;
+				align-items: center;
+				gap: var(--norn-space-xs, 0.5rem);
+				min-block-size: var(--norn-ui-control-height, 2.25rem);
+				padding: var(--norn-space-2xs, 0.25rem) var(--norn-space-m, 1.25rem);
+				border: 1px solid var(--_border);
+				border-radius: var(--norn-ui-border-radius, 6px);
+				background-color: color-mix(in oklab, currentcolor var(--_state), var(--_bg));
+				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+				font-weight: 600;
+				line-height: 1.3;
+				overflow-wrap: anywhere;
+				text-decoration: none;
+
+				&:hover {
+					--_state: var(--norn-ui-state-hover, 8%);
+				}
+
+				&:active {
+					--_state: var(--norn-ui-state-press, 12%);
+				}
+			}
+
+			/* The surrounding text color, for a secondary or quiet button. The primary rule below keeps its own. */
+			& a[data-tone="current"] {
+				color: inherit;
+			}
+
+			/* A square at the control height: the icon alone shows, and the label is read but not shown. */
+			& a[data-icon-only] {
+				justify-content: center;
+				inline-size: var(--norn-ui-control-height, 2.25rem);
+				padding: 0;
+			}
+
+			& a > [data-label] {
+				position: absolute;
+				inline-size: 1px;
+				block-size: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+
+			& a[data-variant="primary"] {
+				--_bg: var(--norn-ui-accent, #2346d4);
+				color: var(--norn-text-on-accent, color(from var(--norn-ui-accent, #2346d4) xyz-d65 calc(0.95047 * clamp(0, calc((0.1791 - y) * 1000000), 1)) clamp(0, calc((0.1791 - y) * 1000000), 1) calc(1.08883 * clamp(0, calc((0.1791 - y) * 1000000), 1))));
+			}
+
+			& a[data-variant="secondary"] {
+				--_border: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+			}
+
+			@media (pointer: coarse) {
+				& a[data-variant] {
+					min-block-size: 2.75rem;
+				}
+
+				& a[data-icon-only] {
+					inline-size: 2.75rem;
+				}
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				& a[data-variant] {
+					transition: background-color var(--norn-ui-motion-duration, 150ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1));
+				}
+			}
+
+			/* The primary button stays filled, since the browser would turn its fill into the page color. */
+			@media (forced-colors: active) {
+				& a[data-variant="primary"] {
+					border-color: LinkText;
+					background-color: LinkText;
+					color: Canvas;
+					forced-color-adjust: none;
+
+					&:focus-visible {
+						outline-color: CanvasText;
+					}
+				}
+
+				& a[data-variant="secondary"] {
+					border-color: LinkText;
+					color: LinkText;
+				}
+
+				/* A clear border would be drawn in the text color, so the quiet button's takes the page's. */
+				& a[data-variant="quiet"] {
+					border-color: Canvas;
+					color: LinkText;
+				}
+			}
+		}
+	}
+@layer norn.components {
+		norn-icon {
+			display: inline-flex;
+			flex: none;
+			vertical-align: -0.125em;
+
+			& svg {
+				inline-size: var(--norn-ui-icon-s, 1em);
+				block-size: var(--norn-ui-icon-s, 1em);
+
+				&[data-size="m"] {
+					inline-size: var(--norn-ui-icon-m, 1.25rem);
+					block-size: var(--norn-ui-icon-m, 1.25rem);
+				}
+
+				&:not([data-project]) {
+					fill: none;
+					stroke: currentcolor;
+					stroke-linecap: round;
+					stroke-linejoin: round;
+					stroke-width: 2;
+				}
+
+				&[data-project] {
+					fill: currentcolor;
+				}
+			}
+
+			& > :not(svg) {
+				position: absolute;
+				inline-size: 1px;
+				block-size: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+
+			& [data-fill] {
+				fill: currentcolor;
+				stroke: none;
+			}
+
+			&:dir(rtl) [data-mirror] {
+				transform: scaleX(-1);
+			}
+		}
+	}
+@layer norn.components {
+		norn-fact-list {
+			display: block;
+
+			& ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--norn-space-xs, 0.5rem) var(--norn-space-m, 1.25rem);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				font-size: var(--norn-font-size-s, 0.875rem);
+
+				&[data-gap="s"] {
+					row-gap: var(--norn-space-s, 0.75rem);
+				}
+
+				&[data-gap="m"] {
+					row-gap: var(--norn-space-m, 1.25rem);
+				}
+
+				&[data-gap="l"] {
+					row-gap: var(--norn-space-l, 2rem);
+				}
+			}
+
+			& li {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--norn-space-2xs, 0.25rem);
+				max-inline-size: 100%;
+				line-height: 1.5;
+				overflow-wrap: anywhere;
+			}
+
+			& norn-icon {
+				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+			}
+		}
+	}
+@layer norn.components {
+		norn-copy-button {
+			display: inline-flex;
+			max-inline-size: 100%;
+
+			& button {
+				--_state: 0%;
+				box-sizing: border-box;
+				display: inline-flex;
+				align-items: center;
+				min-block-size: var(--norn-ui-control-height, 2.25rem);
+				max-inline-size: 100%;
+				padding: 0 var(--norn-space-xs, 0.5rem);
+				border: 0;
+				border-radius: var(--norn-ui-border-radius, 6px);
+				background-color: color-mix(in oklab, currentcolor var(--_state), var(--_bg, transparent));
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				font: inherit;
+				font-size: var(--norn-font-size-s, 0.875rem);
+				overflow-wrap: anywhere;
+				text-align: start;
+				cursor: pointer;
+
+				&[hidden] {
+					display: none;
+				}
+
+				&[data-surface="base"] {
+					--_bg: var(--norn-surface-base, light-dark(#ffffff, #101216));
+				}
+
+				&[data-surface="raised"] {
+					--_bg: var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932));
+				}
+
+				&[data-surface="code"] {
+					--_bg: var(--norn-surface-code, light-dark(hsl(40, 14%, 94%), #2c313b));
+				}
+
+				&:hover {
+					--_state: var(--norn-ui-state-hover, 8%);
+				}
+
+				&:active {
+					--_state: var(--norn-ui-state-press, 12%);
+				}
+
+				&[data-state="copied"] {
+					color: var(--norn-status-success, light-dark(#0b6b3a, #7ed6a1));
+				}
+
+				&[data-state="failed"] {
+					color: var(--norn-status-danger, light-dark(#b42318, #ff8a80));
+				}
+			}
+
+			/* The copy icon and the check share a cell, and so do the three texts, so the button is as wide for one as for another. */
+			& [data-icons],
+			& [data-label] {
+				display: inline-grid;
+			}
+
+			& [data-icons] > norn-icon,
+			& [data-label] > span {
+				grid-area: 1 / 1;
+			}
+
+			& [data-label] {
+				margin-inline-start: var(--norn-space-2xs, 0.25rem);
+			}
+
+			& button:not([data-state="copied"]) [data-icons] > norn-icon:last-child,
+			& button[data-state="copied"] [data-icons] > norn-icon:first-child,
+			& [data-label] > span:not([data-active]) {
+				visibility: hidden;
+			}
+
+			/* A compact button is only its icon until the pointer or focus is on it, or it has a result to show. */
+			& button[data-compact]:not(:hover, :focus-visible, [data-state]) [data-label] {
+				inline-size: 0;
+				margin: 0;
+				overflow: hidden;
+				white-space: nowrap;
+			}
+
+			& [role="status"] {
+				position: absolute;
+				inline-size: 1px;
+				block-size: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+
+			@media (pointer: coarse) {
+				& button {
+					min-block-size: 2.75rem;
+				}
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				& button {
+					transition: background-color var(--norn-ui-motion-duration, 150ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1));
+				}
+			}
+
+			@media print {
+				display: none;
+			}
+		}
+	}
+@layer norn.components {
+		norn-code-block {
+			display: block;
+
+			/* The caption sits above the code. The copy button shares the code's cell, over its top end corner. */
+			& figure {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				margin: 0;
+			}
+
+			& figure:has(> figcaption) {
+				row-gap: var(--norn-space-xs, 0.5rem);
+			}
+
+			& figcaption {
+				grid-area: 1 / 1;
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+				font-size: var(--norn-font-size-s, 0.875rem);
+			}
+
+			& norn-copy-button {
+				grid-area: 2 / 1;
+				z-index: 1;
+				justify-self: end;
+				align-self: start;
+				margin: var(--norn-space-2xs, 0.25rem);
+			}
+
+			& pre {
+				box-sizing: border-box;
+				grid-area: 2 / 1;
+				margin: 0;
+				overflow-x: auto;
+				padding: var(--norn-space-m, 1.25rem);
+				border-radius: var(--norn-ui-border-radius, 6px);
+				background: var(--norn-surface-code, light-dark(hsl(40, 14%, 94%), #2c313b));
+				color: var(--norn-code-text, var(--norn-text-base, light-dark(#16181d, #eceef3)));
+				font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+				font-size: var(--norn-font-size-s, 0.875rem);
+				line-height: 1.5;
+			}
+
+			/* With the copy button showing, the code's scrolling area stops short of it. A transparent border is outside the scrolling area and under the background, so no code runs beneath the button. The button sits at the figure's end, and the code is always left to right, so a right-to-left page takes the border on the other side. */
+			& figure:has(> norn-copy-button > button:not([hidden])) {
+				--_chip: calc(2 * var(--norn-space-xs, 0.5rem) + var(--norn-ui-icon-s, 1em) + var(--norn-space-2xs, 0.25rem) + var(--norn-space-xs, 0.5rem));
+			}
+
+			& figure:has(> norn-copy-button > button:not([hidden])) > pre {
+				border-inline-end: var(--_chip) solid transparent;
+			}
+
+			& figure:dir(rtl):has(> norn-copy-button > button:not([hidden])) > pre {
+				border-inline-end: 0;
+				border-inline-start: var(--_chip) solid transparent;
+			}
+
+			& code {
+				padding: 0;
+				background: none;
+				font: inherit;
+			}
+
+			/* A frame with a header bar for the caption, for `@chrome="terminal"`. `:where()` keeps each rule as specific as the plain one it follows, so a container's rules still win. */
+			& figure:where([data-chrome="terminal"]),
+			& figure:where([data-chrome="terminal"]):has(> figcaption) {
+				overflow: hidden;
+				row-gap: 0;
+				border-radius: var(--norn-ui-border-radius, 6px);
+			}
+
+			& figure:where([data-chrome="terminal"]) > figcaption {
+				box-sizing: border-box;
+				display: flex;
+				align-items: center;
+				block-size: 2rem;
+				padding-inline: var(--norn-space-s, 0.75rem);
+				background: var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932));
+			}
+
+			& figure:where([data-chrome="terminal"]) > pre {
+				border-radius: 0;
+			}
+
+			/* Colors for the ranges the script registers, set on `code` as Firefox ignores them on an ancestor. Plain text without Custom Highlight API support. */
+			& code::highlight(tok-comment) {
+				color: var(--norn-code-comment, light-dark(#566070, #9aa3b5));
+			}
+
+			& code::highlight(tok-string) {
+				color: var(--norn-code-string, light-dark(#0b6b3a, #7ed6a1));
+			}
+
+			& code::highlight(tok-keyword) {
+				color: var(--norn-code-keyword, light-dark(#6b2fc2, #c4a3ff));
+			}
+
+			& code::highlight(tok-function) {
+				color: var(--norn-code-function, light-dark(#1b4fc4, #8fb0ff));
+			}
+
+			& code::highlight(tok-number) {
+				color: var(--norn-code-number, light-dark(#9a4a00, #ffb36b));
+			}
+
+			& code::highlight(tok-flag) {
+				color: var(--norn-code-flag, light-dark(#00687a, #5ccfe0));
+			}
+
+			& code::highlight(tok-punctuation) {
+				color: var(--norn-code-punctuation, var(--norn-text-muted, light-dark(#4b5160, #a4abba)));
+			}
+
+			@media print {
+				break-inside: avoid;
+
+				& pre {
+					white-space: pre-wrap;
+				}
+			}
+		}
+	}
+@layer norn.components {
+		norn-hero {
+			display: block;
+
+			& > header {
+				--_width: var(--norn-layout-width, 64rem);
+				display: grid;
+				grid-auto-flow: row;
+				align-content: start;
+				gap: var(--norn-space-m, 1.25rem);
+				inline-size: min(100% - 2 * var(--norn-space-m, 1.25rem), var(--_width));
+				margin-inline: auto;
+				padding-block: var(--norn-space-xl, 4rem) var(--norn-space-l, 2rem);
+			}
+
+			& > header[data-width="measure"] {
+				--_width: var(--norn-text-measure, 40em);
+			}
+
+			& > header > h1 {
+				display: flex;
+				flex-direction: column;
+				gap: var(--norn-space-xs, 0.5rem);
+				margin: 0;
+				font-family: var(--norn-font-heading, var(--norn-font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+				font-size: clamp(2rem, 5vw, 3.25rem);
+				line-height: 1.15;
+				overflow-wrap: anywhere;
+				text-wrap: balance;
+			}
+
+			& > header > h1 > :first-child {
+				font-size: 1.15em;
+			}
+
+			& > header > h1 > :last-child:not(:first-child) {
+				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+				font-size: 0.55em;
+				font-weight: 400;
+			}
+
+			& > header > p {
+				max-inline-size: var(--norn-text-measure, 40em);
+				margin: 0;
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				font-size: var(--norn-font-size-l, 1.25rem);
+				text-wrap: pretty;
+			}
+
+			& > header > nav ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--norn-space-s, 0.75rem);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			@media print {
+				& > header > nav {
+					display: none;
+				}
+
+				& > header {
+					gap: var(--norn-space-s, 0.75rem);
+					padding-block: var(--norn-space-m, 1.25rem);
+				}
+			}
+		}
+	}
+@layer norn.components {
+		norn-card {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			block-size: 100%;
+
+			/* The article takes the rows the tag has. A norn-card-grid gives the tag three subgrid rows, one each for the heading, the body, and a footer, so they line up across a row. */
+			& > article {
+				--_state: 0%;
+				--_accent: initial;
+				box-sizing: border-box;
+				position: relative;
+				display: grid;
+				grid-row: 1 / -1;
+				grid-template-columns: minmax(0, 1fr);
+				grid-template-rows: inherit;
+				align-content: start;
+				row-gap: 0;
+				block-size: 100%;
+				padding: var(--norn-space-m, 1.25rem);
+				/* Without an accent the declaration is invalid, so there is no line and no space for one. */
+				border-block-start: 2px solid var(--_accent);
+				border-radius: var(--norn-ui-border-radius, 6px);
+				background-color: color-mix(in oklab, currentcolor var(--_state), var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932)));
+
+				/* A fourth child has no row to take, so a card with more than a heading, a body, and a footer lays out on its own. */
+				&:has(> :nth-child(4 of :not([data-media]:empty))) {
+					grid-template-rows: none;
+				}
+
+				&[data-accent="accent"] {
+					--_accent: var(--norn-ui-accent, #2346d4);
+				}
+
+				&[data-accent="info"] {
+					--_accent: var(--norn-status-info, light-dark(#1b4fc4, #8fb0ff));
+				}
+
+				&[data-accent="success"] {
+					--_accent: var(--norn-status-success, light-dark(#0b6b3a, #7ed6a1));
+				}
+
+				&[data-accent="warning"] {
+					--_accent: var(--norn-status-warning, light-dark(#9a4a00, #ffb36b));
+				}
+
+				&[data-accent="danger"] {
+					--_accent: var(--norn-status-danger, light-dark(#b42318, #ff8a80));
+				}
+
+				&:has(a:hover) {
+					--_state: var(--norn-ui-state-hover, 8%);
+				}
+
+				&:has(a:active) {
+					--_state: var(--norn-ui-state-press, 12%);
+				}
+
+				/* The ring goes around the card, not around the link text. */
+				&:has(a:focus-visible) {
+					outline: var(--norn-ui-focus-width, 2px) solid var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+					outline-offset: var(--norn-ui-focus-offset, 2px);
+				}
+			}
+
+			& > article > * {
+				margin: 0;
+			}
+
+			& > article > :not(:last-child, :has(+ [data-media]:last-child)) {
+				margin-block-end: var(--norn-space-s, 0.75rem);
+			}
+
+			& > article > :is(h2, h3, h4, h5, h6),
+			& > article > norn-heading-anchor > :is(h2, h3, h4, h5, h6) {
+				font-family: var(--norn-font-heading, var(--norn-font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+				font-size: var(--norn-font-size-l, 1.25rem);
+				line-height: 1.15;
+				text-wrap: balance;
+			}
+
+			& > article > :is(h2, h3, h4, h5, h6) a,
+			& > article > norn-heading-anchor > :is(h2, h3, h4, h5, h6) a {
+				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+				text-decoration: none;
+				overflow-wrap: anywhere;
+
+				/* The link reaches over the whole card. */
+				&::after {
+					content: "";
+					position: absolute;
+					inset: 0;
+				}
+
+				&:hover {
+					text-decoration: underline;
+				}
+
+				&:focus-visible {
+					outline: none;
+				}
+			}
+
+			/* The image sits at the top, edge to edge. Its wrapper comes last in the source, so the heading stays the card's first content. */
+			& > article > [data-media] {
+				order: -1;
+				margin-block-start: calc(-1 * var(--norn-space-m, 1.25rem));
+				margin-inline: calc(-1 * var(--norn-space-m, 1.25rem));
+				margin-block-end: var(--norn-space-s, 0.75rem);
+				overflow: hidden;
+				border-start-start-radius: inherit;
+				border-start-end-radius: inherit;
+			}
+
+			& > article > [data-media]:empty {
+				display: none;
+			}
+
+			& > article > [data-media] > :is(img, picture, svg, video) {
+				display: block;
+				inline-size: 100%;
+				block-size: auto;
+				aspect-ratio: 16 / 9;
+				object-fit: cover;
+			}
+
+			& > article > p {
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				text-wrap: pretty;
+			}
+
+			& > article[data-title-face="mono"] > :is(h2, h3, h4, h5, h6),
+			& > article[data-title-face="mono"] > norn-heading-anchor > :is(h2, h3, h4, h5, h6) {
+				font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+				font-size: var(--norn-font-size-m, 1rem);
+				font-weight: 700;
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				& > article {
+					transition: background-color var(--norn-ui-motion-duration, 150ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1));
+				}
+			}
+
+			@media (forced-colors: active) {
+				& > article {
+					border: 1px solid CanvasText;
+				}
+			}
+
+			@media print {
+				break-inside: avoid;
+			}
+		}
+	}
+@layer norn.components {
+		norn-card-grid {
+			display: block;
+
+			& > ul {
+				--_gap: var(--norn-space-m, 1.25rem);
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--_min, 17rem)), 1fr));
+				gap: var(--_gap);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			& > ul[data-gap="s"] {
+				--_gap: var(--norn-space-s, 0.75rem);
+			}
+
+			& > ul[data-gap="l"] {
+				--_gap: var(--norn-space-l, 2rem);
+			}
+		}
+
+		/* Each card spans three rows, and its heading, body, and footer take one each, so they line up across a row. The rows have no gap, so a card with no footer leaves no blank space; the space between cards is a margin on each, taken back from the end of the list. */
+		@supports (grid-template-rows: subgrid) {
+			norn-card-grid {
+				& > ul {
+					row-gap: 0;
+					margin-block-end: calc(-1 * var(--_gap));
+				}
+
+				& > ul > li {
+					display: grid;
+					grid-row: span 3;
+					grid-template-rows: subgrid;
+					margin-block-end: var(--_gap);
+				}
+
+				& > ul > li > * {
+					grid-row: 1 / -1;
+				}
+
+				/* A card lays its heading, body, and footer on the rows of its tag. */
+				& > ul > li > norn-card {
+					grid-template-rows: subgrid;
+				}
+			}
+		}
+	}
+/* The fonts sit at assets/fonts: from the bundle, one level up. Each fallback matches its font's metrics. */
+	@font-face {
+		font-family: "PT Mono";
+		src: url("../assets/fonts/pt-mono.woff2") format("woff2");
+		font-weight: 400;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "PT Mono Fallback";
+		src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono"), local("Courier");
+		size-adjust: 100%;
+		ascent-override: 88.5%;
+		descent-override: 23.5%;
+		line-gap-override: 0%;
+	}
+
+	@font-face {
+		font-family: "Instrument Sans";
+		src: url("../assets/fonts/instrument-sans-var.woff2") format("woff2");
+		font-weight: 400 700;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "Instrument Sans";
+		src: url("../assets/fonts/instrument-sans-italic-var.woff2") format("woff2");
+		font-style: italic;
+		font-weight: 400 700;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "Instrument Sans Fallback";
+		src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+		size-adjust: 102.6%;
+		ascent-override: 94.54%;
+		descent-override: 24.37%;
+		line-gap-override: 0%;
+	}
+
+	@font-face {
+		font-family: "Instrument Sans Fallback";
+		src: local("Arial Italic"), local("Arial-ItalicMT"), local("Liberation Sans Italic"), local("Helvetica Oblique");
+		font-style: italic;
+		size-adjust: 102.52%;
+		ascent-override: 94.61%;
+		descent-override: 24.39%;
+		line-gap-override: 0%;
+	}
+
+	@font-face {
+		font-family: "Yellowtail";
+		src: url("../assets/fonts/yellowtail.woff2") format("woff2");
+		font-weight: 400;
+		font-display: swap;
+	}
+
+	@font-face {
+		font-family: "Yellowtail Fallback";
+		src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Helvetica");
+		size-adjust: 73.65%;
+		ascent-override: 131.93%;
+		descent-override: 40.91%;
+		line-gap-override: 12.2%;
+	}
+@layer norn.components {
+		norn-skip-link {
+			display: block;
+
+			& a {
+				position: absolute;
+				inset-block-start: -5rem;
+				inset-inline-start: var(--norn-space-m, 1.25rem);
+				z-index: 10;
+				padding: var(--norn-space-xs, 0.5rem) var(--norn-space-s, 0.75rem);
+				border-radius: var(--norn-ui-border-radius, 6px);
+				background: var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932));
+				color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+
+				&:focus {
+					inset-block-start: var(--norn-space-xs, 0.5rem);
+				}
+			}
+
+			@media (forced-colors: active) {
+				& a {
+					border: 1px solid CanvasText;
+				}
+			}
+
+			@media print {
+				display: none;
+			}
+		}
+	}
+@layer norn.oss {
+		oss-bar {
+			--_ink: #33394e;
+			--_paper: #fbf9f3;
+			--_focus: #ffd36c;
+			display: block;
+			background: var(--_ink);
+			color: var(--_paper);
+			font-size: var(--norn-font-size-s, 0.875rem);
+
+			& > aside > p {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				justify-content: center;
+				gap: var(--norn-space-2xs, 0.25rem) var(--norn-space-xs, 0.5rem);
+				margin: 0;
+				padding: var(--norn-space-xs, 0.5rem) var(--norn-space-m, 1.25rem);
+				line-height: 1.5;
+			}
+
+			& > aside > p > a {
+				display: inline-flex;
+				align-items: baseline;
+				gap: 0.4em;
+				color: inherit;
+				text-decoration: none;
+
+				&:hover {
+					text-decoration: underline;
+				}
+
+				&:focus-visible {
+					outline-color: var(--_focus);
+				}
+			}
+
+			/* The wordmark: "Allons-y" in Yellowtail with the magenta dash, then "Studio" in caps. */
+			& > aside > p > a > span:first-child {
+				font-family: "Yellowtail", "Yellowtail Fallback", cursive;
+				font-size: 1.6em;
+				line-height: 1;
+			}
+
+			& > aside > p > a > span:first-child > span {
+				color: #c92c6b;
+			}
+
+			& > aside > p > a > span:last-child {
+				font-size: 0.85em;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+			}
+
+			@media print {
+				display: none;
+			}
+		}
+	}
+@layer norn.components {
+		norn-header {
+			display: block;
+			container-type: inline-size;
+
+			& > header {
+				position: relative;
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: var(--norn-space-xs, 0.5rem) var(--norn-space-m, 1.25rem);
+				padding: var(--norn-space-s, 0.75rem) var(--norn-space-m, 1.25rem);
+				background: var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932));
+			}
+
+			& > header > a[rel="home"] {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--norn-space-xs, 0.5rem);
+				color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+				font-family: var(--norn-font-heading, var(--norn-font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+				font-size: var(--norn-font-size-l, 1.25rem);
+				font-weight: 700;
+				text-decoration: none;
+			}
+
+			& > header > [rel="home"] img {
+				display: block;
+				inline-size: auto;
+				max-inline-size: 100%;
+				block-size: var(--_logo, 2rem);
+			}
+
+			/* Wide, the details is only a wrapper: its summary is hidden, and the navigation sits in the row. */
+			& > header > details {
+				display: contents;
+
+				&::details-content {
+					content-visibility: visible;
+					display: contents;
+				}
+			}
+
+			& > header > details > summary {
+				display: none;
+			}
+
+			& > header > details > nav {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--norn-space-2xs, 0.25rem) var(--norn-space-xs, 0.5rem);
+				font-size: var(--norn-font-size-m, 1rem);
+			}
+
+			& > header > details > nav > [data-label] {
+				position: absolute;
+				inline-size: 1px;
+				block-size: 1px;
+				overflow: hidden;
+				clip-path: inset(50%);
+				white-space: nowrap;
+			}
+
+			& > header > details > nav > a {
+				--_state: 0%;
+				box-sizing: border-box;
+				display: inline-flex;
+				align-items: center;
+				gap: var(--norn-space-2xs, 0.25rem);
+				min-block-size: var(--norn-ui-control-height, 2.25rem);
+				padding-inline: var(--norn-space-xs, 0.5rem);
+				border-block-end: 2px solid transparent;
+				border-radius: var(--norn-ui-radius-s, 4px);
+				background-color: color-mix(in oklab, currentcolor var(--_state), transparent);
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				text-decoration: none;
+
+				&:hover {
+					--_state: var(--norn-ui-state-hover, 8%);
+					color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+				}
+
+				&:active {
+					--_state: var(--norn-ui-state-press, 12%);
+				}
+
+				&[aria-current] {
+					border-block-end-color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+					color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+				}
+			}
+
+			/* Narrow, the links fold into a control at the end of the brand's row. Open, they take the full width below it. */
+			@container (max-width: 40rem) {
+				& > header {
+					row-gap: 0;
+				}
+
+				& > header > details:not([open])::details-content {
+					content-visibility: hidden;
+				}
+
+				& > header > details::details-content {
+					display: block;
+					flex: 1 0 100%;
+				}
+
+				& > header > details > nav {
+					flex-direction: column;
+					padding-block-start: var(--norn-space-xs, 0.5rem);
+					flex-wrap: nowrap;
+					gap: 0;
+				}
+
+				& > header > details > nav > a {
+					padding-inline: var(--norn-space-s, 0.75rem);
+				}
+
+				& > header > details > summary {
+					--_state: 0%;
+					box-sizing: border-box;
+					display: flex;
+					align-items: center;
+					gap: var(--norn-space-s, 0.75rem);
+					min-block-size: var(--norn-ui-control-height, 2.25rem);
+					margin-inline-start: auto;
+					padding-inline: var(--norn-space-s, 0.75rem);
+					border-radius: var(--norn-ui-radius-s, 4px);
+					background-color: color-mix(in oklab, currentcolor var(--_state), transparent);
+					font-weight: 600;
+					list-style: none;
+					cursor: pointer;
+
+					&::-webkit-details-marker {
+						display: none;
+					}
+
+					&:hover {
+						--_state: var(--norn-ui-state-hover, 8%);
+					}
+
+					&:active {
+						--_state: var(--norn-ui-state-press, 12%);
+					}
+
+					&:focus-visible {
+						outline-offset: calc(-1 * var(--norn-ui-focus-offset, 2px));
+					}
+
+					/* A chevron drawn with two borders, pointing down when closed and up when open. */
+					&::after {
+						box-sizing: border-box;
+						content: "";
+						flex: none;
+						inline-size: 0.5em;
+						block-size: 0.5em;
+						border-block-end: 2px solid var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+						border-inline-end: 2px solid var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+						rotate: 45deg;
+					}
+				}
+
+				& > header > details[open] > summary::after {
+					rotate: 225deg;
+				}
+			}
+
+			@media (pointer: coarse) {
+				& > header > details > nav > a,
+				& > header > details > summary {
+					min-block-size: 2.75rem;
+				}
+			}
+
+			@media (prefers-reduced-motion: no-preference) {
+				& > header > details > nav > a,
+				& > header > details > summary {
+					transition: background-color var(--norn-ui-motion-duration, 150ms) var(--norn-ui-motion-easing, cubic-bezier(0.2, 0, 0, 1));
+				}
+			}
+
+			/* A clear border would be drawn in the text color, so the links that aren't current take the page's. */
+			@media (forced-colors: active) {
+				& > header > details > nav > a {
+					border-block-end-color: Canvas;
+				}
+
+				& > header > details > nav > a[aria-current] {
+					border-block-end-color: Highlight;
+				}
+
+				& > header > details > summary::after {
+					border-color: CanvasText;
+				}
+			}
+
+			@media print {
+				& > header > details {
+					display: none;
+				}
+			}
+
+			/* Last, so a header with no links drops the whole control. */
+			& > header > details:not(:has(a)) {
+				display: none;
+			}
+		}
+
+		/* Without ::details-content a closed details can't show its links, so the control is always there. */
+		@supports not selector(::details-content) {
+			norn-header > header > details > summary {
+				display: flex;
+				align-items: center;
+				min-block-size: var(--norn-ui-control-height, 2.25rem);
+				margin-inline-start: auto;
+				font-weight: 600;
+				cursor: pointer;
+			}
+		}
+	}
+@layer norn.oss {
+		oss-cta {
+			/* Yellow is the section's one accent: an ink-on-yellow primary action, and a darkened yellow for the secondary's text on cream. */
+			--_yellow: light-dark(#ffd36c, #ffc53d);
+			--_signature: "Yellowtail", "Yellowtail Fallback", cursive;
+			--norn-ui-accent: var(--_yellow);
+			--norn-text-accent: light-dark(#7d5208, #ffd147);
+			--norn-text-on-accent: #33394e;
+			display: block;
+			container-type: inline-size;
+			inline-size: min(100% - 2 * var(--norn-space-m, 1.25rem), 64rem);
+			margin: var(--norn-space-xl, 4rem) auto 0;
+
+			& > section {
+				display: grid;
+				grid-template-columns: auto minmax(0, 1fr) auto;
+				align-items: center;
+				gap: var(--norn-space-m, 1.25rem) var(--norn-space-l, 2rem);
+				padding: var(--norn-space-l, 2rem);
+				border-radius: var(--norn-ui-border-radius, 6px);
+				background: var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932));
+				color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+			}
+
+			& > section > svg {
+				inline-size: 4.5rem;
+				block-size: auto;
+			}
+
+			& > section > div {
+				display: grid;
+				gap: 0.4rem;
+			}
+
+			& > section > div > p {
+				margin: 0;
+			}
+
+			/* The Allons-y Studio name is signed. */
+			& > section > div > p:first-child {
+				font-family: var(--_signature);
+				font-size: 1.5em;
+				font-weight: 400;
+				line-height: 1;
+			}
+
+			& > section > div > :is(h2, h3, h4) {
+				margin: 0;
+				font-size: clamp(1.35rem, 3vw, 1.75rem);
+			}
+
+			& > section > ul {
+				display: flex;
+				flex-direction: row;
+				flex-wrap: wrap;
+				gap: var(--norn-space-s, 0.75rem);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			@container (max-width: 37.5rem) {
+				& > section {
+					grid-template-columns: minmax(0, 1fr);
+				}
+			}
+
+			@media print {
+				display: none;
+			}
+		}
+	}
+@layer norn.oss {
+		oss-credit {
+			display: grid;
+			justify-items: end;
+			align-content: start;
+			gap: var(--norn-space-2xs, 0.25rem);
+			text-align: end;
+
+			& > p {
+				margin: 0;
+			}
+
+			/* The studio signs off in its script face. */
+			& > p:last-child {
+				color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+				font-family: "Yellowtail", "Yellowtail Fallback", cursive;
+				font-size: var(--norn-font-size-xl, 1.5rem);
+				line-height: 1.15;
+			}
+
+			/* In a narrow footer the columns stack at the start edge, and the credit lines up with them. */
+			@container (max-width: 40rem) {
+				justify-items: start;
+				text-align: start;
+			}
+		}
+	}
+@layer norn.components {
+		norn-footer {
+			display: block;
+			container-type: inline-size;
+
+			& > footer {
+				display: grid;
+				gap: var(--norn-space-l, 2rem);
+				padding: var(--norn-space-l, 2rem) var(--norn-space-m, 1.25rem);
+				border-block-start: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+				color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+				font-size: var(--norn-font-size-s, 0.875rem);
+			}
+
+			& > footer > div {
+				inline-size: min(100%, var(--_width, var(--norn-layout-width, 64rem)));
+				margin-inline: auto;
+
+				/* A slot nobody filled leaves its wrapper empty: take it out of the grid. */
+				&:not(:has(*)) {
+					display: none;
+				}
+
+				&:first-child {
+					display: grid;
+					grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+					align-items: start;
+					gap: var(--norn-space-l, 2rem);
+				}
+
+				&:first-child > :is(div, nav) {
+					display: grid;
+					align-content: start;
+					gap: var(--norn-space-s, 0.75rem);
+				}
+
+				/* A nav of several link groups: one landmark, a column per group. */
+				&:first-child > nav:has(> div) {
+					display: flex;
+					flex-wrap: wrap;
+					gap: var(--norn-space-l, 2rem);
+				}
+
+				&:first-child > nav > div {
+					display: grid;
+					align-content: start;
+					gap: var(--norn-space-s, 0.75rem);
+				}
+			}
+
+			@container (min-width: 60rem) {
+				& > footer > div:first-child {
+					grid-template-columns: minmax(0, var(--_lead, 25rem));
+					grid-auto-columns: minmax(min-content, max-content);
+					grid-auto-flow: column;
+					justify-content: space-between;
+				}
+			}
+
+			& :where(p) {
+				margin-block: 0;
+			}
+
+			& :where(strong) {
+				color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+			}
+
+			& :where(small) {
+				font-size: var(--norn-font-size-s, 0.875rem);
+			}
+
+			& > footer > div:first-child > :is(div, nav) > ul,
+			& > footer > div:first-child > nav > div > ul {
+				display: flex;
+				flex-direction: column;
+				gap: var(--norn-space-xs, 0.5rem);
+				margin: 0;
+				padding: 0;
+				list-style: none;
+			}
+
+			& :where(a) {
+				color: inherit;
+			}
+
+			/* A link in the navigation is quiet until the pointer or focus is on it. A link in a sentence keeps its underline. */
+			& :where(nav a) {
+				text-decoration: none;
+			}
+
+			& :where(a:is(:hover, :focus-visible)) {
+				color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+				text-decoration: underline;
+			}
+
+			& :where(a:has(norn-icon)) {
+				display: inline-flex;
+				align-items: center;
+				gap: var(--norn-space-2xs, 0.25rem);
+			}
+
+			@media print {
+				& > footer {
+					gap: var(--norn-space-s, 0.75rem);
+				}
+			}
+		}
+	}
+/*
+ * An optional reset, in the norn.reset layer. Norn's components and layouts look the same without it.
+ * Copy or link it from `@allons-y/webc-patterns/css/reset.css`, or read its path from the plugin's `reset` export.
+ */
+@layer norn.reset {
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+	}
+
+	body,
+	h1,
+	h2,
+	h3,
+	p,
+	figure,
+	pre,
+	ul {
+		margin: 0;
+	}
+
+	ul {
+		padding: 0;
+		list-style: none;
+	}
+
+	img,
+	picture,
+	svg {
+		display: block;
+		max-inline-size: 100%;
+		block-size: auto;
+	}
+
+	button {
+		font: inherit;
+		color: inherit;
+	}
+}
+/*
+ * The Allons-y Studio brand as Norn tokens, in the norn.oss layer: the OSS site plugin adds it to every page's bundle.
+ * It sets only shared tokens from tokens.json; css/brand.css styles the components. A project's own unlayered tokens.css still wins over it.
+ * Values follow the Allons-y Studio design system: ink, slate, latte, cream, and paper, with magenta as the one accent.
+ */
+@layer norn.oss {
+	:root {
+		/* Magenta, the studio accent, until the project sets its own. Text and on-accent colors derive from it. */
+		--norn-ui-accent: #c92c6b;
+
+		/* Latte hairlines; a control edge at 3:1 or better on every surface in both schemes. */
+		--norn-ui-border-color: light-dark(#c2b1a6, #464b5d);
+		--norn-ui-border-strong: light-dark(#9c806d, #717893);
+		--norn-ui-motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
+		--norn-ui-shadow: 0 10px 15px -10px light-dark(rgb(153 153 153 / 0.6), rgb(76 76 76 / 0.6));
+
+		/* Paper and cream in light; the navy ladder in dark, its raised and code steps lifted to 1.25:1 and 1.3:1 on the page so a filled card stays visible. */
+		--norn-surface-base: light-dark(#fbf9f3, #181b25);
+		--norn-surface-raised: light-dark(#efebdf, #292d3a);
+		--norn-surface-code: light-dark(#f6f2e8, #2b303e);
+
+		/* Ink on paper (10.9:1) and paper on the dark page (16.3:1); slate and latte for secondary text (5.1:1 or better on cream). */
+		--norn-text-base: light-dark(#33394e, #fbf9f3);
+		--norn-text-muted: light-dark(#5e6273, #c2b1a6);
+
+		/* Instrument Sans for everything, and PT Mono for code, both declared by oss-head with metric-matched fallbacks. */
+		--norn-font-body: "Instrument Sans", "Instrument Sans Fallback", system-ui, "Helvetica Neue", helvetica, arial, sans-serif;
+		--norn-font-mono: "PT Mono", "PT Mono Fallback", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	}
+}
+/*
+ * The Allons-y Studio brand on the Norn components, in the norn.oss layer: the OSS site plugin adds it to every page's bundle, after the brand tokens.
+ * Each rule starts at a component's tag and reaches its markup by a child path. A project's own unlayered CSS still wins over it.
+ */
+@layer norn.oss {
+	/* A paper header over a latte hairline, the project name in the mono face. */
+	norn-header > header {
+		border-block-end: 1px solid var(--norn-ui-border-color, light-dark(#d3d8e2, #2d323e));
+		background: var(--norn-surface-base, light-dark(#ffffff, #101216));
+
+		& > a[rel="home"] {
+			font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+			font-size: var(--norn-font-size-xl, 1.5rem);
+		}
+
+		& > details > nav > a {
+			color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+			font-weight: 500;
+		}
+	}
+
+	/* The hero: the project name as the uppercase eyebrow, the tagline as the headline under an accent underline, and the four arcs of the mark below. */
+	norn-hero > header {
+		& > h1 {
+			gap: var(--norn-space-s, 0.75rem);
+		}
+
+		& > h1 > :first-child:not(:last-child) {
+			color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+			font-family: var(--norn-font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+			font-size: var(--norn-font-size-s, 0.875rem);
+			font-weight: 400;
+			letter-spacing: 0.18em;
+			line-height: 1.15;
+			text-transform: uppercase;
+		}
+
+		& > h1 > :last-child:not(:first-child) {
+			color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+			font-size: 1.15em;
+			font-weight: 600;
+			letter-spacing: -0.022em;
+			line-height: 1.05;
+			text-decoration: underline var(--norn-ui-accent, #2346d4);
+			text-decoration-thickness: 0.08em;
+			text-underline-offset: 0.14em;
+			text-decoration-skip-ink: none;
+		}
+
+		/* The mark's four arcs in their unequal lengths, drawn at the foot of a box that keeps the space above them: decorative, so it has no role and no text. */
+		&::after {
+			content: "";
+			block-size: calc(6px + var(--norn-space-m, 1.25rem));
+			background: linear-gradient(90deg, #ff9a56 0 21%, transparent 0 21.6%, #ffd36c 0 53%, transparent 0 53.6%, #c92c6b 0 70%, transparent 0 70.6%, #7bd1e6 0) bottom / 100% 6px no-repeat;
+		}
+	}
+
+	/* One bright per section on a home page, cycling cyan, orange, and yellow, as a short bar over a semibold, tightly tracked heading. */
+	norn-hero ~ section {
+		&:has(> h2, > norn-heading-anchor > h2)::before {
+			content: "";
+			justify-self: start;
+			inline-size: 3rem;
+			block-size: 6px;
+			border-radius: 3px;
+			background: #7bd1e6;
+		}
+
+		&:nth-of-type(3n - 1)::before {
+			background: #ff9a56;
+		}
+
+		&:nth-of-type(3n)::before {
+			background: light-dark(#ffd36c, #ffc53d);
+		}
+
+		& > h2,
+		& > norn-heading-anchor > h2 {
+			font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+			font-weight: 600;
+			letter-spacing: -0.015em;
+			line-height: 1.1;
+		}
+	}
+
+	/* A docs or package page: the title in the mono face under a short bar in the accent, drawn at the top of a box that keeps the space below it. */
+	norn-sidebar-layout > div > article > h1 {
+		font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+
+		&::before {
+			content: "";
+			display: block;
+			inline-size: 2.5rem;
+			block-size: calc(6px + var(--norn-space-s, 0.75rem));
+			background: linear-gradient(var(--norn-ui-accent, #2346d4) 0 0) top / 100% 6px no-repeat;
+		}
+	}
+
+	/* A raised footer; the project name leads it in the mono face. */
+	norn-footer > footer {
+		background: var(--norn-surface-raised, light-dark(hsl(40, 14%, 96%), #242932));
+
+		& > div:first-child > :first-child strong:first-of-type {
+			color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+			font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+			font-size: var(--norn-font-size-xl, 1.5rem);
+		}
+	}
+
+	@media print {
+		norn-hero > header::after,
+		norn-hero ~ section::before,
+		norn-sidebar-layout > div > article > h1::before {
+			display: none;
+		}
+	}
+}
+/*
+ * Base styles for the page, in the norn.base layer: color-scheme and base typography.
+ * It defines no design tokens: every component carries each shared token as the fallback of its custom property, compiled from `tokens.json`.
+ * Adds one utility class, `.visually-hidden`: text that is read but not shown, and shows while it or a child has focus.
+ */
+@layer norn.base {
+	:root {
+		color-scheme: light dark;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		html {
+			scroll-behavior: smooth;
+		}
+	}
+
+	body {
+		min-block-size: 100dvh;
+		margin: 0;
+		background: var(--norn-surface-base, light-dark(#ffffff, #101216));
+		color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+		font-family: var(--norn-font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+		font-size: var(--norn-font-size-m, 1rem);
+		line-height: 1.5;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--norn-font-heading, var(--norn-font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+		line-height: 1.15;
+		text-wrap: balance;
+	}
+
+	p,
+	li {
+		text-wrap: pretty;
+	}
+
+	a {
+		color: var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+		text-decoration: underline dotted;
+		text-decoration-color: currentcolor;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		overflow-wrap: break-word;
+
+		&:is(:hover, :focus-visible) {
+			text-decoration-style: solid;
+		}
+	}
+
+	/* The one focus ring. A component that the ring would clip draws it inset, at the negative of the offset. */
+	:focus-visible {
+		outline: var(--norn-ui-focus-width, 2px) solid var(--norn-text-accent, light-dark(oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 82%, black) min(l, 0.5) c h), oklch(from color-mix(in oklch, var(--norn-ui-accent, #2346d4) 55%, white) max(l, 0.72) c h)));
+		outline-offset: var(--norn-ui-focus-offset, 2px);
+	}
+
+	main:focus {
+		outline: none;
+	}
+
+	/* Off screen but still read. Shows while it, or a child, has focus. */
+	.visually-hidden:not(:focus-within, :active) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+/* Print rules for the page, in the norn.print layer. Each component keeps its own in its `@media print` block. */
+@layer norn.print {
+	@media print {
+		html {
+			font-size: 12px;
+		}
+	}
+}
+@layer norn.layout {
+				/* A section directly in main is a centered column at the page width, its heading the second level. A section anywhere else is left alone. The :where() keeps the rule easy for a project to override. */
+				:where(main) > section {
+					display: grid;
+					grid-template-columns: minmax(0, 1fr);
+					align-content: start;
+					gap: var(--norn-space-m, 1.25rem);
+					inline-size: min(100% - 2 * var(--norn-space-m, 1.25rem), var(--norn-layout-width, 64rem));
+					margin-inline: auto;
+					padding-block: var(--norn-space-l, 2rem);
+					scroll-margin-block-start: var(--norn-space-m, 1.25rem);
+				}
+
+				:where(main) > section > h2,
+				:where(main) > section > norn-heading-anchor > h2 {
+					margin: 0;
+					font-family: var(--norn-font-heading, var(--norn-font-body, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif));
+					font-size: var(--norn-font-size-xl, 1.5rem);
+					line-height: 1.15;
+					text-wrap: balance;
+				}
+
+				@media print {
+					:where(main) > section {
+						gap: var(--norn-space-s, 0.75rem);
+						padding-block: var(--norn-space-m, 1.25rem);
+					}
+				}
+
+				/* The page title and the body's line length in a page with a navigation column, for norn-docs and norn-workspace. The base styles set the title's face and wrapping. */
+				norn-sidebar-layout {
+					& > div > article > h1 {
+						margin: 0;
+						font-size: clamp(1.9rem, 4vw, 2.5rem);
+						overflow-wrap: anywhere;
+					}
+
+					/* Prose holds to the measure, and code, tables, and callouts take the width. */
+					& > div > article > norn-rich-text > :is(p, ul, ol, blockquote, h2, h3, h4, h5, h6, norn-heading-anchor) {
+						max-inline-size: var(--norn-text-measure, 40em);
+					}
+				}
+
+				/* The space above the footer is the page's, not the footer's. */
+				norn-footer {
+					margin-block-start: var(--norn-space-xl, 4rem);
+
+					& [data-badges] {
+						display: flex;
+						flex-wrap: wrap;
+						gap: var(--norn-space-xs, 0.5rem);
+					}
+
+					& [data-badges] img {
+						display: block;
+						inline-size: auto;
+						block-size: 20px;
+					}
+				}
+			}

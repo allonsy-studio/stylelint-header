@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+		
+		
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@layer norn.reset, norn.base, norn.layout, norn.components, norn.oss, norn.print;</style>
+<title>stylelint-header: Enforce a header comment on every stylesheet.</title>
+<meta name="description" content="A stylelint plugin that checks for a file header.">
+<link rel="canonical" href="https://projects.allons-y.studio/stylelint-header/">
+<meta name="color-scheme" content="light dark">
+
+<meta name="theme-color" content="#33394e">
+
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="stylelint-header: Enforce a header comment on every stylesheet.">
+<meta property="og:description" content="A stylelint plugin that checks for a file header.">
+<meta property="og:url" content="https://projects.allons-y.studio/stylelint-header/">
+
+
+
+<meta name="twitter:card" content="summary">
+
+<link rel="stylesheet" href="/stylelint-header/preview/303/bundle/SzMM5pH1V8.css">
+<script src="/stylelint-header/preview/303/bundle/UZNdDKU1l9.js" defer=""></script>
+
+		<meta property="og:site_name" content="stylelint-header">
+		<meta property="og:locale" content="en_US">
+		
+		<link rel="icon" href="data:,">
+		
+		
+<link rel="stylesheet" href="/stylelint-header/preview/303/assets/styles/project.css">
+<link rel="preload" href="/stylelint-header/preview/303/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/stylelint-header/preview/303/assets/fonts/pt-mono.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+
+		
+		
+		
+	</head>
+	<body>
+		<norn-skip-link><a href="#main">Skip to content</a>
+
+</norn-skip-link>
+		<oss-bar><aside aria-labelledby="oss-bar-webc-ZjYMY"><p id="oss-bar-webc-ZjYMY"><span>Brought to you by</span> <a href="https://allons-y.studio"><span>Allons<span>-</span>y</span> <span>Studio</span></a></p></aside>
+
+</oss-bar>
+		<norn-header><header>
+	<a rel="home" href="/stylelint-header/preview/303/">
+				
+				<span>stylelint-header</span>
+			</a>
+	<details>
+		<summary>Menu</summary>
+		<nav aria-labelledby="norn-header-webc-_i3qS"><span data-label="" id="norn-header-webc-_i3qS">Primary</span>
+			
+			<a href="#install">Install</a>
+<a href="#usage">Usage</a>
+<a href="#features">Features</a>
+<a href="https://github.com/allonsy-studio/stylelint-header">GitHub</a>
+<a href="https://www.npmjs.com/package/@allons-y/stylelint-header">npm</a>
+		</nav>
+	</details>
+</header>
+
+</norn-header>
+		<main id="main" tabindex="-1"><norn-hero><header>
+	<h1>
+		<span>stylelint-header</span>
+		<span>Enforce a header comment on every stylesheet.</span>
+	</h1>
+	<p>A stylelint rule that checks every stylesheet begins with your header comment, such as a copyright or license notice. It reports files that are missing it, &amp; with --fix it prepends the header for you.</p>
+	<nav aria-labelledby="norn-landing-actions">
+		<span id="norn-landing-actions" hidden="">Get started</span>
+		<ul role="list">
+			<li><norn-link-button><a href="#install" data-variant="primary">Get started</a>
+
+</norn-link-button></li>
+			<li><norn-link-button><a href="https://github.com/allonsy-studio/stylelint-header" data-variant="secondary">View on GitHub</a>
+
+</norn-link-button></li>
+		</ul>
+	</nav>
+	<norn-fact-list><ul role="list" data-gap="l">
+		<li><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon>Free &amp; open source</li>
+		<li><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon><span>License: MPL-2.0</span></li>
+		<li><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon><span>Node 24+</span></li>
+	</ul>
+
+</norn-fact-list>
+	
+		<norn-code-block id="usage">
+<figure>
+	<figcaption>Add the plugin to your stylelint config. Pass the header as a string, or a path to a file such as ./COPYRIGHT; set the rule to null to turn it off.</figcaption>
+	<norn-copy-button>
+<button type="button" hidden="" data-value='{
+  "plugins": ["@allons-y/stylelint-header"],
+  "rules": {
+    "header/header": [
+      "Copyright <%= YEAR %> <%= company %>",
+      { "templateVariables": { "company": "Example Co." } }
+    ]
+  }
+}' data-strings="norn-code-block-webc-GRymp" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
+</svg>
+
+
+</norn-icon><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon></span><span data-label=""></span></button>
+<span role="status"></span>
+
+
+</norn-copy-button>
+	<pre dir="ltr" data-language="json"><code data-tokens="[[&quot;punctuation&quot;,&quot;function&quot;,&quot;string&quot;],[0,0,1,0,3,1,1,0,7,0,0,2,0,1,1,2,0,28,0,0,2,0,3,1,1,0,5,0,0,2,0,1,1,0,5,1,1,0,13,0,0,2,0,1,1,2,7,38,0,0,1,0,7,1,0,1,1,1,0,17,0,0,2,0,1,1,0,1,1,1,0,7,0,0,2,2,1,13,0,1,1,0,1,1,0,5,1,0,3,1,0,1,1]]">{
+  "plugins": ["@allons-y/stylelint-header"],
+  "rules": {
+    "header/header": [
+      "Copyright &lt;%= YEAR %&gt; &lt;%= company %&gt;",
+      { "templateVariables": { "company": "Example Co." } }
+    ]
+  }
+}</code></pre>
+	<span hidden="" id="norn-code-block-webc-GRymp">
+		<span data-string="label" id="norn-code-block-webc-GRymp-copy">Copy {name} to clipboard</span>
+		<span data-string="copy">Copy</span>
+		<span data-string="copied">Copied</span>
+		<span data-string="failed">Copy failed</span>
+	</span>
+	<span data-name="" hidden=""><span data-default="">json code</span></span>
+</figure>
+
+
+</norn-code-block>
+		
+	
+</header>
+
+</norn-hero>
+<section id="install">
+	<h2>Install</h2>
+	<norn-code-block>
+<figure>
+	
+	<norn-copy-button>
+<button type="button" hidden="" data-value="yarn add --dev @allons-y/stylelint-header" data-strings="norn-code-block-webc-0Jllw" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
+</svg>
+
+
+</norn-icon><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon></span><span data-label=""></span></button>
+<span role="status"></span>
+
+
+</norn-copy-button>
+	<pre dir="ltr" data-language="sh"><code data-tokens="[[&quot;function&quot;,&quot;keyword&quot;,&quot;flag&quot;,&quot;string&quot;],[0,0,4,1,1,3,2,1,5,3,1,26]]">yarn add --dev @allons-y/stylelint-header</code></pre>
+	<span hidden="" id="norn-code-block-webc-0Jllw">
+		<span data-string="label" id="norn-code-block-webc-0Jllw-copy">Copy {name} to clipboard</span>
+		<span data-string="copy">Copy</span>
+		<span data-string="copied">Copied</span>
+		<span data-string="failed">Copy failed</span>
+	</span>
+	<span data-name="" hidden=""><span data-default="">sh code</span></span>
+</figure>
+
+
+</norn-code-block>
+</section>
+<section id="features">
+	<h2>Features</h2>
+	<norn-card-grid><ul role="list">
+		<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Template-driven</span>
+				</h3>
+				<p>Write the header inline or keep it in a file, with lodash template syntax for variables.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Built-in variables</span>
+				</h3>
+				<p>YEAR, FILE_NAME, &amp; FILE_PATH are filled in for each file; add your own with templateVariables.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Fuzzy matching</span>
+				</h3>
+				<p>Headers are compared by similarity, so a stale year or a whitespace change still passes. Tune it with nonMatchingTolerance (default 0.98).</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Fixes on --fix</span>
+				</h3>
+				<p>A missing header is prepended to the file, leaving the rest of the stylesheet as it was.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Survives minification</span>
+				</h3>
+				<p>Generated headers start with /*! so minifiers such as cssnano keep them. Set isRemovable to true for a plain /* comment.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+	</ul>
+
+</norn-card-grid>
+</section>
+
+
+<oss-cta><section>
+	<svg aria-hidden="true" width="72" height="72" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M 433.41 375.67 A 214 214 0 0 1 209.68 464.93" fill="none" stroke="#7BD1E6" stroke-width="42" stroke-linecap="butt"></path><circle cx="433.41" cy="375.67" r="21.00" fill="#7BD1E6"></circle><path d="M 188.10 458.94 A 214 214 0 0 1 42.29 267.20" fill="none" stroke="#C92C6B" stroke-width="42" stroke-linecap="butt"></path><path d="M 42.29 244.80 A 214 214 0 0 1 188.10 53.06" fill="none" stroke="#FF9A56" stroke-width="42" stroke-linecap="butt"></path><path d="M 209.68 47.07 A 214 214 0 0 1 433.41 136.33" fill="none" stroke="#FFD36C" stroke-width="42" stroke-linecap="butt"></path><circle cx="433.41" cy="136.33" r="21.00" fill="#FFD36C"></circle><rect x="374" y="224" width="118" height="64" rx="26" fill="#EFEBDF" stroke="#33394E" stroke-width="16"></rect><circle cx="256" cy="256" r="150" fill="#EFEBDF" stroke="#33394E" stroke-width="16"></circle><circle cx="256" cy="256" r="104" fill="#C2B1A6"></circle></svg>
+	<div>
+		<p>Allons-y Studio</p>
+		
+		
+		<h2>Let's build something great together</h2>
+		<p>A front-end &amp; design systems studio helping teams ship consistent, accessible UI faster.</p>
+	</div>
+	<ul role="list">
+		<li><norn-link-button><a href="https://scheduler.zoom.us/allonsy-studio/discovery" data-variant="primary">Book a discovery call</a>
+
+</norn-link-button></li>
+		<li><norn-link-button><a href="mailto:consulting@allons-y.studio" data-variant="secondary">Email the studio</a>
+
+</norn-link-button></li>
+	</ul>
+</section>
+
+</oss-cta></main>
+		<norn-footer><footer>
+	<div>
+			<div>
+				<p><strong>@allons-y/stylelint-header</strong></p>
+				<p>Enforce a header comment on every stylesheet.</p>
+				<p data-badges="">
+					<a href="https://www.npmjs.com/package/@allons-y/stylelint-header"><img alt="npm version of @allons-y/stylelint-header" src="https://img.shields.io/npm/v/@allons-y/stylelint-header?logo=npm&amp;labelColor=black&amp;color=%230f766e" width="105" height="20" loading="lazy"></a>
+<a href="https://www.npmjs.com/package/@allons-y/stylelint-header"><img alt="weekly npm downloads of @allons-y/stylelint-header" src="https://img.shields.io/npm/dw/@allons-y/stylelint-header?logo=npm&amp;labelColor=black&amp;color=%230f766e" width="157" height="20" loading="lazy"></a>
+				</p>
+				<p>
+					<small>Licensed under <a href="https://github.com/allonsy-studio/stylelint-header/blob/main/LICENSE">MPL-2.0</a></small>
+				</p>
+			</div>
+			<nav aria-labelledby="norn-base-footer">
+				<span id="norn-base-footer" hidden="">Footer</span>
+				<div>
+					<p><strong>Project</strong></p>
+					<ul>
+						<li><a href="https://github.com/allonsy-studio/stylelint-header">GitHub</a></li>
+<li><a href="https://www.npmjs.com/package/@allons-y/stylelint-header">npm</a></li>
+<li><a href="https://github.com/allonsy-studio/stylelint-header/blob/main/CHANGELOG.md">Changelog</a></li>
+					</ul>
+				</div>
+<div>
+					<p><strong>Help</strong></p>
+					<ul>
+						<li><a href="https://github.com/allonsy-studio/stylelint-header/issues">Report an issue</a></li>
+<li><a href="https://github.com/allonsy-studio/stylelint-header/blob/main/.github/CONTRIBUTING.md">Contributing guide</a></li>
+<li><a href="https://github.com/allonsy-studio/stylelint-header/blob/main/.github/CODE_OF_CONDUCT.md">Code of conduct</a></li>
+<li><a href="https://github.com/allonsy-studio/stylelint-header/blob/main/.github/SECURITY.md">Security policy</a></li>
+					</ul>
+				</div>
+			</nav>
+			<oss-credit><p>Built &amp; maintained by <a href="https://allons-y.studio">Allons-y Studio</a></p>
+<p>Allons-y!</p>
+
+</oss-credit>
+			
+		</div>
+	<div></div>
+</footer>
+
+</norn-footer>
+	
+
+</body>
+</html>

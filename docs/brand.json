@@ -1,0 +1,38 @@
+{
+	"concept": "Squared padlock with a classic keyhole and a gray header band",
+	"decorations": [
+		{
+			"height": 0.84,
+			"paint": "accent",
+			"width": 0.538,
+			"x": -0.738,
+			"y": -0.77
+		}
+	],
+	"favicon": {
+		"glyph": "s",
+		"ink": "#ffffff",
+		"tile": "#1f1f1f"
+	},
+	"font": {
+		"axes": {
+			"wght": 700
+		},
+		"file": "https://github.com/allonsy-studio/.github/raw/main/assets/fonts/space-grotesk-var.woff2"
+	},
+	"name": "stylelint-header",
+	"paint": {
+		"*": "ink"
+	},
+	"palette": {
+		"accent": {
+			"dark": "#a3a3a3",
+			"light": "#737373",
+			"role": "graphic"
+		},
+		"ink": {
+			"dark": "#ffffff",
+			"light": "#000000"
+		}
+	}
+}

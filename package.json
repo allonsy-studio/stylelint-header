@@ -8,6 +8,7 @@
 	"description": "A stylelint plugin that checks for a file header.",
 	"license": "MPL-2.0",
 	"author": "Cassondra Roberts <castastrophe@users.noreply.github.com> (https://allons-y.studio)",
+	"homepage": "https://projects.allons-y.studio/stylelint-header/",
 	"funding": [
 		{
 			"type": "github",
@@ -39,6 +40,9 @@
 	"scripts": {
 		"changeset": "opx release add",
 		"coverage": "yarn test --coverage --coverageReporters=cobertura",
+		"docs:build": "eleventy --config=docs/eleventy.config.js",
+		"docs:start": "eleventy --serve --config=docs/eleventy.config.js",
+		"docs:test": "cypress run --project docs",
 		"format": "yarn lint --fix",
 		"lint": "eslint --no-error-on-unmatched-pattern --no-warn-ignored --cache '**/*'",
 		"postpack": "pinst --enable",
@@ -50,6 +54,9 @@
 		"version": "opx release version && yarn install --mode update-lockfile",
 		"watch": "yarn test --watch"
 	},
+	"resolutions": {
+		"@11ty/eleventy-plugin-bundle@npm:^1.0.4": "patch:@11ty/eleventy-plugin-bundle@npm%3A1.0.5#~/.yarn/patches/@11ty-eleventy-plugin-bundle-npm-1.0.5-31437cd4a7.patch"
+	},
 	"dependencies": {
 		"lodash-es": "4.18.1",
 		"string-similarity": "4.0.4"
@@ -58,15 +65,23 @@
 		"stylelint": "17.x || 18.x"
 	},
 	"devDependencies": {
+		"@11ty/eleventy": "^3.1.6",
+		"@11ty/eleventy-plugin-webc": "^0.11.2",
 		"@allons-y/envoy": "^1.1.0",
 		"@allons-y/opx-cli": "^0.2.0",
 		"@allons-y/opx-release": "^0.1.1",
+		"@allons-y/webc-code-sample": "^0.1.0-beta.1",
+		"@allons-y/webc-oss-site": "^0.1.0-beta.1",
+		"@allons-y/webc-patterns": "^0.1.0-beta.1",
 		"@eslint/compat": "^1.4.1",
 		"@eslint/js": "^10.0.1",
 		"@eslint/json": "^1.2.0",
 		"@eslint/markdown": "^8.0.3",
 		"@stylistic/eslint-plugin": "^2.13.0",
+		"axe-core": "^4.11.0",
 		"cross-env": "10.1.0",
+		"cypress": "^15.21.1",
+		"cypress-axe": "^1.7.0",
 		"eslint": "^10.8.1",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-jest": "^29.16.1",
@@ -101,5 +116,9 @@
 		],
 		".github/renovate.json": "npx --yes --package renovate -- renovate-config-validator --strict"
 	},
-	"packageManager": "yarn@4.18.0"
+	"packageManager": "yarn@4.18.0",
+	"oss-docs": {
+		"flavor": "landing",
+		"site": "docs"
+	}
 }

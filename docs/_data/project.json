@@ -1,0 +1,38 @@
+{
+	"$schema": "https://raw.githubusercontent.com/allonsy-studio/webc-resources/main/packages/webc-patterns/schema/project.schema.json",
+	"appleTouchIcon": "apple-touch-icon.png",
+	"favicon": "favicon.svg",
+	"faviconIco": "favicon.ico",
+	"features": [
+		{
+			"description": "Write the header inline or keep it in a file, with lodash template syntax for variables.",
+			"title": "Template-driven"
+		},
+		{
+			"description": "YEAR, FILE_NAME, & FILE_PATH are filled in for each file; add your own with templateVariables.",
+			"title": "Built-in variables"
+		},
+		{
+			"description": "Headers are compared by similarity, so a stale year or a whitespace change still passes. Tune it with nonMatchingTolerance (default 0.98).",
+			"title": "Fuzzy matching"
+		},
+		{
+			"description": "A missing header is prepended to the file, leaving the rest of the stylesheet as it was.",
+			"title": "Fixes on --fix"
+		},
+		{
+			"description": "Generated headers start with /*! so minifiers such as cssnano keep them. Set isRemovable to true for a plain /* comment.",
+			"title": "Survives minification"
+		}
+	],
+	"install": "yarn add --dev @allons-y/stylelint-header",
+	"lede": "A stylelint rule that checks every stylesheet begins with your header comment, such as a copyright or license notice. It reports files that are missing it, & with --fix it prepends the header for you.",
+	"logo": "wordmark.svg",
+	"ogImage": "og.png",
+	"tagline": "Enforce a header comment on every stylesheet.",
+	"usage": {
+		"caption": "Add the plugin to your stylelint config. Pass the header as a string, or a path to a file such as ./COPYRIGHT; set the rule to null to turn it off.",
+		"code": "{\n  \"plugins\": [\"@allons-y/stylelint-header\"],\n  \"rules\": {\n    \"header/header\": [\n      \"Copyright <%= YEAR %> <%= company %>\",\n      { \"templateVariables\": { \"company\": \"Example Co.\" } }\n    ]\n  }\n}",
+		"language": "json"
+	}
+}

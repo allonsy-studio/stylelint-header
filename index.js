@@ -86,8 +86,8 @@ const ruleFunction =
 			...(options.templateVariables ?? {}),
 		});
 
-		const nonMatchingTolerance = options?.nonMatchingTolerance || 0.98;
-		const isRemovable = options?.isRemovable || false;
+		const nonMatchingTolerance = options?.nonMatchingTolerance ?? 0.98;
+		const isRemovable = options?.isRemovable ?? false;
 
 		// Walk comments on root to find if header exists
 		let found = false;

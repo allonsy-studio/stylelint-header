@@ -227,3 +227,17 @@ testRule({
 		},
 	],
 });
+
+/** @description A tolerance of 0 accepts any leading comment */
+testRule({
+	plugins,
+	ruleName,
+	config: ["Copyright <%= YEAR %> AI Overlords Inc.", { nonMatchingTolerance: 0 }],
+
+	accept: [
+		{
+			code: "/* Unrelated */\n\n.foo {\n\tposition: relative;\n}\n",
+			description: "Unrelated comment passes at tolerance 0",
+		},
+	],
+});

@@ -1,0 +1,13 @@
+diff --git a/eleventy.shortcodes.js b/eleventy.shortcodes.js
+index c3d76d9d44b96b73801627c4ce1f93837cece5d9..6003f11f833c794c251e6dbe692119f65ee32850 100644
+--- a/eleventy.shortcodes.js
++++ b/eleventy.shortcodes.js
+@@ -73,7 +73,7 @@ module.exports = function(eleventyConfig, options = {}) {
+ 			render.setAssetManager(key, managers[key]);
+ 		}
+ 
+-		render.setOutputDirectory(eleventyConfig.dir.output);
++		render.setOutputDirectory(eleventyConfig.directories?.output ?? eleventyConfig.dir.output);
+ 		render.setBundleDirectory(options.toFileDirectory);
+ 		render.setWriteToFileSystem(writeToFileSystem);
+ 

@@ -2,7 +2,6 @@
 	"$schema": "https://raw.githubusercontent.com/allonsy-studio/webc-resources/main/packages/webc-patterns/schema/project.schema.json",
 	"appleTouchIcon": "apple-touch-icon.png",
 	"favicon": "favicon.svg",
-	"faviconIco": "favicon.ico",
 	"features": [
 		{
 			"description": "Write the header inline or keep it in a file, with lodash template syntax for variables.",

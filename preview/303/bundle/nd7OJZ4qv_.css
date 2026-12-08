@@ -797,56 +797,25 @@
 	}
 @layer norn.oss {
 		oss-bar {
-			--_ink: #33394e;
-			--_paper: #fbf9f3;
-			--_focus: #ffd36c;
+			--_navy: #33394e;
+			--_link: #ffd36b;
 			display: block;
-			background: var(--_ink);
-			color: var(--_paper);
-			font-size: var(--norn-font-size-s, 0.875rem);
+			background: var(--_navy);
 
-			& > aside > p {
-				display: flex;
-				flex-wrap: wrap;
-				align-items: baseline;
-				justify-content: center;
-				gap: var(--norn-space-2xs, 0.25rem) var(--norn-space-xs, 0.5rem);
-				margin: 0;
-				padding: var(--norn-space-xs, 0.5rem) var(--norn-space-m, 1.25rem);
-				line-height: 1.5;
-			}
-
-			& > aside > p > a {
-				display: inline-flex;
-				align-items: baseline;
-				gap: 0.4em;
-				color: inherit;
-				text-decoration: none;
-
-				&:hover {
-					text-decoration: underline;
-				}
+			& a {
+				display: block;
 
 				&:focus-visible {
-					outline-color: var(--_focus);
+					outline-color: var(--_link);
 				}
 			}
 
-			/* The wordmark: "Allons-y" in Yellowtail with the magenta dash, then "Studio" in caps. */
-			& > aside > p > a > span:first-child {
-				font-family: "Yellowtail", "Yellowtail Fallback", cursive;
-				font-size: 1.6em;
-				line-height: 1;
-			}
-
-			& > aside > p > a > span:first-child > span {
-				color: #c92c6b;
-			}
-
-			& > aside > p > a > span:last-child {
-				font-size: 0.85em;
-				letter-spacing: 0.1em;
-				text-transform: uppercase;
+			& svg {
+				display: block;
+				inline-size: 100%;
+				max-inline-size: 31.25rem;
+				block-size: auto;
+				margin-inline: auto;
 			}
 
 			@media print {
@@ -1149,28 +1118,20 @@
 	}
 @layer norn.oss {
 		oss-credit {
-			display: grid;
-			justify-items: end;
-			align-content: start;
-			gap: var(--norn-space-2xs, 0.25rem);
-			text-align: end;
+			display: block;
+			max-inline-size: min(100%, 13.75rem);
 
-			& > p {
-				margin: 0;
+			& a {
+				display: block;
+				inline-size: fit-content;
+				max-inline-size: 100%;
+				margin-inline-start: auto;
 			}
 
-			/* The studio signs off in its script face. */
-			& > p:last-child {
-				color: var(--norn-text-base, light-dark(#16181d, #eceef3));
-				font-family: "Yellowtail", "Yellowtail Fallback", cursive;
-				font-size: var(--norn-font-size-xl, 1.5rem);
-				line-height: 1.15;
-			}
-
-			/* In a narrow footer the columns stack at the start edge, and the credit lines up with them. */
-			@container (max-width: 40rem) {
-				justify-items: start;
-				text-align: start;
+			& svg {
+				display: block;
+				max-inline-size: 100%;
+				block-size: auto;
 			}
 		}
 	}

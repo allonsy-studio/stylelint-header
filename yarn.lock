@@ -58,7 +58,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@11ty/eleventy-plugin-bundle@npm:1.0.5":
+"@11ty/eleventy-plugin-bundle@npm:^1.0.4":
   version: 1.0.5
   resolution: "@11ty/eleventy-plugin-bundle@npm:1.0.5"
   dependencies:
@@ -75,15 +75,6 @@ __metadata:
     debug: "npm:^4.4.0"
     posthtml-match-helper: "npm:^2.0.3"
   checksum: 10c0/50c8f658cdcc4b202e58199b90068cd0dfb9a935a2e18551e62f471a3e8d23d563cc97005d9db24315fb3c2765f5bfe5cde5a48c6acae5642ff7952b4c3a41e7
-  languageName: node
-  linkType: hard
-
-"@11ty/eleventy-plugin-bundle@patch:@11ty/eleventy-plugin-bundle@npm%3A1.0.5#~/.yarn/patches/@11ty-eleventy-plugin-bundle-npm-1.0.5-31437cd4a7.patch":
-  version: 1.0.5
-  resolution: "@11ty/eleventy-plugin-bundle@patch:@11ty/eleventy-plugin-bundle@npm%3A1.0.5#~/.yarn/patches/@11ty-eleventy-plugin-bundle-npm-1.0.5-31437cd4a7.patch::version=1.0.5&hash=611ec1"
-  dependencies:
-    debug: "npm:^4.3.4"
-  checksum: 10c0/b82c197395f4518cab4dc807c61b65707698e7202ce1f7a103d03bde7a111504a02e05c3ddaa656c8ed509a4d54210ba7dd31d81e286f7b3726d9af9423743d9
   languageName: node
   linkType: hard
 
@@ -269,9 +260,9 @@ __metadata:
     "@allons-y/envoy": "npm:^1.1.0"
     "@allons-y/opx-cli": "npm:^0.2.0"
     "@allons-y/opx-release": "npm:^0.1.1"
-    "@allons-y/webc-code-sample": "npm:^0.1.0-beta.1"
-    "@allons-y/webc-oss-site": "npm:^0.1.0-beta.1"
-    "@allons-y/webc-patterns": "npm:^0.1.0-beta.1"
+    "@allons-y/webc-code-sample": "npm:^0.1.0-beta.5"
+    "@allons-y/webc-oss-site": "npm:^0.1.0-beta.8"
+    "@allons-y/webc-patterns": "npm:^0.1.0-beta.7"
     "@eslint/compat": "npm:^1.4.1"
     "@eslint/js": "npm:^10.0.1"
     "@eslint/json": "npm:^1.2.0"
@@ -301,7 +292,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@allons-y/webc-code-sample@npm:^0.1.0-beta.1":
+"@allons-y/webc-code-sample@npm:^0.1.0-beta.5":
   version: 0.1.0-beta.5
   resolution: "@allons-y/webc-code-sample@npm:0.1.0-beta.5"
   dependencies:
@@ -315,20 +306,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@allons-y/webc-oss-site@npm:^0.1.0-beta.1":
-  version: 0.1.0-beta.6
-  resolution: "@allons-y/webc-oss-site@npm:0.1.0-beta.6"
+"@allons-y/webc-oss-site@npm:^0.1.0-beta.8":
+  version: 0.1.0-beta.8
+  resolution: "@allons-y/webc-oss-site@npm:0.1.0-beta.8"
   peerDependencies:
     "@11ty/eleventy": ^3.0.0
     "@11ty/eleventy-plugin-webc": ^0.11.0
     "@allons-y/webc-patterns": ^0.1.0-beta.0
-  checksum: 10c0/0993a546740fbcaca2d46f6b513b50f454a796b5310e68077017538a5a609aee5587d285fc8b1df2119976ad19c2ae7c4da5849662aa2c439914ce8d64137499
+  checksum: 10c0/6be8047bbc99e16476c1939980bd93f8576f0524f0af8954b889092b178ab876f8a4e5b987693396861ef6355d926fdd6efea6bffc59da256589f4a8c4c3a358
   languageName: node
   linkType: hard
 
-"@allons-y/webc-patterns@npm:^0.1.0-beta.1":
-  version: 0.1.0-beta.5
-  resolution: "@allons-y/webc-patterns@npm:0.1.0-beta.5"
+"@allons-y/webc-patterns@npm:^0.1.0-beta.7":
+  version: 0.1.0-beta.7
+  resolution: "@allons-y/webc-patterns@npm:0.1.0-beta.7"
   dependencies:
     hosted-git-info: "npm:^10.1.1"
     markdown-it: "npm:^15.0.3"
@@ -340,7 +331,7 @@ __metadata:
   peerDependenciesMeta:
     "@allons-y/webc-code-sample":
       optional: true
-  checksum: 10c0/f9bbb993cf0a3305fa7ad5ec35fd75bd7ca8430992cc2f2aca83e6e99ae83547e36a8f228dfdce6e690b325a822fc7c0b04ab478a0062cb1b435ad017061255f
+  checksum: 10c0/f799490c2235e972bd769aeb6d04c2c51f4121527b1437427f4d2a23ecae6ee325dd0a229559c542e37dff5f5fee3baab945ab9c3d8126382aa20f015e2e0c79
   languageName: node
   linkType: hard
 

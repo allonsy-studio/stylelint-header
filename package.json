@@ -54,9 +54,6 @@
 		"version": "opx release version && yarn install --mode update-lockfile",
 		"watch": "yarn test --watch"
 	},
-	"resolutions": {
-		"@11ty/eleventy-plugin-bundle@npm:^1.0.4": "patch:@11ty/eleventy-plugin-bundle@npm%3A1.0.5#~/.yarn/patches/@11ty-eleventy-plugin-bundle-npm-1.0.5-31437cd4a7.patch"
-	},
 	"dependencies": {
 		"lodash-es": "4.18.1",
 		"string-similarity": "4.0.4"
@@ -70,9 +67,9 @@
 		"@allons-y/envoy": "^1.1.0",
 		"@allons-y/opx-cli": "^0.2.0",
 		"@allons-y/opx-release": "^0.1.1",
-		"@allons-y/webc-code-sample": "^0.1.0-beta.1",
-		"@allons-y/webc-oss-site": "^0.1.0-beta.1",
-		"@allons-y/webc-patterns": "^0.1.0-beta.1",
+		"@allons-y/webc-code-sample": "^0.1.0-beta.5",
+		"@allons-y/webc-oss-site": "^0.1.0-beta.8",
+		"@allons-y/webc-patterns": "^0.1.0-beta.7",
 		"@eslint/compat": "^1.4.1",
 		"@eslint/js": "^10.0.1",
 		"@eslint/json": "^1.2.0",

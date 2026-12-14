@@ -1,5 +1,13 @@
 # Change log
 
+## 5.0.1
+
+📅 _Released 1 December 2026_
+
+### Patch Changes
+
+- `nonMatchingTolerance: 0` is no longer replaced by the default of 0.98. (📝 [#304](https://github.com/allonsy-studio/stylelint-header/pull/304))
+
 ## 5.0.0
 
 📅 _Released 26 November 2026_

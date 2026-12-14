@@ -10,7 +10,14 @@ import eslintConfigPrettier from "eslint-config-prettier/flat";
 
 export default defineConfig([
 	{
-		ignores: ["**/node_modules/**", ".yarn/**", ".cache/**"],
+		ignores: [
+			"**/node_modules/**",
+			".yarn/**",
+			".cache/**",
+			"docs/_site/**",
+			"docs/_a11y/**",
+			"docs/cypress/screenshots/**",
+		],
 	},
 	{
 		files: ["**/*.js"],
@@ -55,6 +62,23 @@ export default defineConfig([
 				testRuleConfigs: "readonly",
 			},
 		},
+	},
+	{
+		// The docs site's accessibility audit runs in Cypress (Mocha globals plus `cy` & `Cypress`).
+		files: ["docs/cypress/**/*.js"],
+		languageOptions: {
+			globals: {
+				...globals.browser,
+				...globals.mocha,
+				cy: "readonly",
+				Cypress: "readonly",
+			},
+		},
+	},
+	{
+		// Cypress tasks report through the terminal.
+		files: ["docs/cypress.config.js"],
+		rules: { "no-console": "off" },
 	},
 	{
 		// All JSON except package.json, which has its own jsonc block below.

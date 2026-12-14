@@ -25,7 +25,7 @@ const meta = {
  * @typedef {object} Options
  * @property {number} [nonMatchingTolerance=0.98] -- percentage of allowed difference between a found comment in the file and the provided header
  * @property {{ [string]: any }} [templateVariables={}] -- used to replace variables in the header template
- * @property {boolean} [isRemovable=false] -- whether the comment starts with `/*!`, a special syntax that is often retained even when other comments are stripped by minifiers such as cssnano
+ * @property {boolean} [isRemovable=false] -- start generated headers with `/*` instead of `/*!`, so minifiers such as cssnano may strip them
  */
 
 /** @type {import('stylelint').Rule<string, Options>} */

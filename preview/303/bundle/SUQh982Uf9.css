@@ -143,6 +143,7 @@
 			& [data-fill] {
 				fill: currentcolor;
 				stroke: none;
+				fill-rule: evenodd;
 			}
 
 			&:dir(rtl) [data-mirror] {
@@ -428,6 +429,7 @@
 @layer norn.components {
 		norn-hero {
 			display: block;
+			container: norn-hero / inline-size;
 
 			& > header {
 				--_width: var(--norn-layout-width, 64rem);
@@ -474,6 +476,58 @@
 				text-wrap: pretty;
 			}
 
+			/* The image slot: above the h1, at a capped size, while the hero is narrow. Without an image the wrapper takes no row. */
+			& > header > [data-media] {
+				justify-self: start;
+				inline-size: min(100%, 10rem);
+
+				&:not(:has(*)) {
+					display: none;
+				}
+
+				& > :is(img, picture, svg) {
+					display: block;
+					inline-size: 100%;
+					block-size: auto;
+				}
+
+				& > picture > img {
+					display: block;
+					inline-size: 100%;
+					block-size: auto;
+				}
+			}
+
+			/* Wide, with an image: the h1, lede, actions, and facts in the first column, the image beside them, and everything else, such as a code block, across both. */
+			@container norn-hero (width >= 52rem) {
+				& > header:has(> [data-media] > *) {
+					grid-template-columns: minmax(0, 1fr) minmax(12rem, 22rem);
+					column-gap: var(--norn-space-xl, 4rem);
+
+					& > *,
+					&::before,
+					&::after {
+						grid-column: 1 / -1;
+					}
+
+					& > :is(h1, p, nav, norn-fact-list) {
+						grid-column: 1;
+					}
+
+					& > [data-media] {
+						grid-column: 2;
+						grid-row: 1 / span 3;
+						align-self: center;
+						justify-self: center;
+						inline-size: 100%;
+					}
+
+					&:has(> norn-fact-list) > [data-media] {
+						grid-row-end: span 4;
+					}
+				}
+			}
+
 			& > header > nav ul {
 				display: flex;
 				flex-wrap: wrap;
@@ -484,7 +538,8 @@
 			}
 
 			@media print {
-				& > header > nav {
+				& > header > nav,
+				& > header > [data-media] {
 					display: none;
 				}
 
@@ -1082,12 +1137,37 @@
 				margin: 0;
 			}
 
-			/* The Allons-y Studio name is signed. */
+			/* The Allons-y Studio wordmark on one line: the name signed, its hyphen a slanted magenta bar, then a tracked mono "Studio" in muted text on the same baseline. */
 			& > section > div > p:first-child {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				column-gap: 0.3em;
 				font-family: var(--_signature);
-				font-size: 1.5em;
+				font-size: 1.75em;
 				font-weight: 400;
 				line-height: 1;
+
+				& > span:first-child > span {
+					display: inline-block;
+					inline-size: 0.3em;
+					block-size: 0.105em;
+					margin-inline: 0.04em 0.08em;
+					overflow: hidden;
+					border-radius: 0.0525em;
+					background: #c92c6b;
+					color: transparent;
+					vertical-align: 0.2em;
+					transform: skewX(-12deg);
+				}
+
+				& > span:last-child {
+					color: var(--norn-text-muted, light-dark(#4b5160, #a4abba));
+					font-family: var(--norn-font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+					font-size: 0.8em;
+					letter-spacing: 0.12em;
+					text-transform: uppercase;
+				}
 			}
 
 			& > section > div > :is(h2, h3, h4) {
@@ -1105,9 +1185,27 @@
 				list-style: none;
 			}
 
+			/* Accent swaps the panel's scheme: navy on a light page, cream on a dark one. */
+			@container style(--_accent: on) {
+				& > section {
+					--norn-text-base: light-dark(#fbf9f3, #33394e);
+					--norn-text-accent: light-dark(#ffd147, #7d5208);
+					--norn-text-muted: light-dark(#c2b1a6, #5e6273);
+					background: light-dark(#33394e, #efebdf);
+					color: var(--norn-text-base, light-dark(#16181d, #eceef3));
+				}
+			}
+
 			@container (max-width: 37.5rem) {
 				& > section {
 					grid-template-columns: minmax(0, 1fr);
+				}
+			}
+
+			@media (forced-colors: active) {
+				& > section > div > p:first-child > span:first-child > span {
+					forced-color-adjust: none;
+					background: CanvasText;
 				}
 			}
 
